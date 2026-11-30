@@ -204,6 +204,8 @@ Both formats include a reduced-motion variant by default. See [docs/reduced-moti
 
 ## Use it as a coding-agent skill
 
+**Step-by-step guide:** [Using FrameSleuth with Claude Code and Codex](docs/using-with-claude-and-codex.md).
+
 [`skills/framesleuth/SKILL.md`](skills/framesleuth/SKILL.md) teaches an agent to inspect a reference, write a motion spec, build an original animation, and verify it with FrameSleuth.
 
 1. Install FrameSleuth as above.
