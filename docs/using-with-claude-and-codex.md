@@ -17,14 +17,12 @@ You need [Node.js](https://nodejs.org/) 22 or later, [Git](https://git-scm.com/)
 
 The commands are written for Windows PowerShell. Run them one at a time.
 
-The GitHub repository is still named `framesleuth`, so the address and folder below use that name. The tool and its command are MotionCheck and `motioncheck`.
-
 ```powershell
-git clone https://github.com/shajikfrancis/framesleuth.git
+git clone https://github.com/shajikfrancis/motioncheck.git
 ```
 
 ```powershell
-cd framesleuth
+cd motioncheck
 ```
 
 ```powershell

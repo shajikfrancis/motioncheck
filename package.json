@@ -5,11 +5,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shajikfrancis/framesleuth.git"
+    "url": "git+https://github.com/shajikfrancis/motioncheck.git"
   },
-  "homepage": "https://github.com/shajikfrancis/framesleuth#readme",
+  "homepage": "https://github.com/shajikfrancis/motioncheck#readme",
   "bugs": {
-    "url": "https://github.com/shajikfrancis/framesleuth/issues"
+    "url": "https://github.com/shajikfrancis/motioncheck/issues"
   },
   "type": "module",
   "bin": {

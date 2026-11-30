@@ -24,14 +24,12 @@ Prerequisites:
 - [FFmpeg](https://ffmpeg.org/download.html) (`ffmpeg` and `ffprobe`) on your `PATH`, needed for MP4 and GIF input. You can set `MOTIONCHECK_FFMPEG` and `MOTIONCHECK_FFPROBE` to full paths instead
 - About 300 MB of disk space for Playwright's Chromium
 
-The GitHub repository is still named `framesleuth`, so the address and folder below use that name. The tool and its command are MotionCheck and `motioncheck`.
-
 ```sh
-git clone https://github.com/shajikfrancis/framesleuth.git
+git clone https://github.com/shajikfrancis/motioncheck.git
 ```
 
 ```sh
-cd framesleuth
+cd motioncheck
 ```
 
 ```sh
