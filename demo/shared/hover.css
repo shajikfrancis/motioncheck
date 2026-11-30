@@ -1,0 +1,9 @@
+/* Hover: the button lifts. translate and scale stay independent of the entrance transform. */
+.sync { transition: translate 180ms ease-out, scale 180ms ease-out; }
+.sync:hover { translate: 0 -5px; scale: 1.04; }
+
+/* Reduced motion: show hover with an outline instead of movement. */
+@media (prefers-reduced-motion: reduce) {
+  .sync { transition: none; }
+  .sync:hover { translate: none; scale: none; outline: 3px solid #ffd166; outline-offset: 3px; }
+}

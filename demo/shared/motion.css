@@ -1,0 +1,20 @@
+/* Entrance: three cards, 90 ms apart, then the button. */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(32px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes button-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.card { animation: card-in 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.card.a { animation-delay: 80ms; }
+.card.b { animation-delay: 170ms; }
+.card.c { animation-delay: 260ms; }
+.sync { animation: button-in 320ms ease-out 420ms backwards; }
+
+/* Reduced motion variant: no travel or scaling, no stagger, one short fade. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes fade-only { from { opacity: 0; } to { opacity: 1; } }
+  .card, .card.a, .card.b, .card.c, .sync { animation: fade-only 150ms linear backwards; animation-delay: 0ms; }
+}

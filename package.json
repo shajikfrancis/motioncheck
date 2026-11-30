@@ -1,0 +1,43 @@
+{
+  "name": "framesleuth",
+  "version": "0.1.0",
+  "description": "Inspect how UI motion works: capture or import it, get a Motion JSON spec with labelled uncertainty, compare timing, and export CSS or Web Animations code.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "framesleuth": "dist/cli/main.js"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./core": "./dist/core/index.js",
+    "./export": "./dist/export/index.js"
+  },
+  "files": [
+    "dist",
+    "demo",
+    "docs",
+    "schema",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "setup:browser": "playwright install chromium",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test \"test/unit/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 \"test/e2e/*.test.mjs\"",
+    "demo": "node scripts/run-demo.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.65.1",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pngjs": "^6.0.5",
+    "typescript": "^5.9.3"
+  }
+}

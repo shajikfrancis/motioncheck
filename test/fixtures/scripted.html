@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Script-driven motion fixture</title>
+  <style>
+    body { margin: 0; background: #ffffff; }
+    div { position: absolute; width: 60px; height: 60px; background: #223344; }
+    #timer { left: 40px; top: 40px; }
+    #raf { left: 40px; top: 160px; }
+    #chain { left: 40px; top: 240px; }
+  </style>
+</head>
+<body>
+  <div id="timer" data-motion="timer"></div>
+  <div id="raf" data-motion="raf"></div>
+  <div id="chain" data-motion="chain"></div>
+  <img src="https://example.invalid/never-fetched.png" alt="">
+  <script>
+    // Start a transition-free animation from a timer, then chain a second one from its finish event.
+    setTimeout(() => {
+      const first = document.getElementById("timer").animate(
+        [{ transform: "translateX(0px)" }, { transform: "translateX(100px)" }],
+        { duration: 200, easing: "linear", fill: "both" },
+      );
+      first.onfinish = () =>
+        document.getElementById("chain").animate([{ opacity: 1 }, { opacity: 0.2 }], { duration: 100, fill: "both" });
+    }, 100);
+    // Deliberately slow load: motion timing must not depend on how long this takes.
+    for (const until = Math.random() * 4e7, i = { n: 0 }; i.n < until; i.n++);
+    const box = document.getElementById("raf");
+    const start = performance.now();
+    requestAnimationFrame(function step(now) {
+      const p = Math.min(1, (performance.now() - start) / 300);
+      box.style.transform = `translateX(${p * 150}px)`;
+      if (p < 1) requestAnimationFrame(step);
+    });
+  </script>
+</body>
+</html>

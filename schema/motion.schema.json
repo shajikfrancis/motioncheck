@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FrameSleuth Motion JSON 1.x",
+  "type": "object",
+  "required": ["format", "version", "generator", "source", "timeline", "elements", "stagger", "warnings"],
+  "properties": {
+    "format": { "const": "framesleuth.motion" },
+    "version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "generator": {
+      "type": "object",
+      "required": ["name", "version", "method"],
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" }, "method": { "enum": ["dom-sampling", "pixel-estimation"] } }
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "name", "frame", "fps", "range", "region", "background", "capture"],
+      "properties": {
+        "kind": { "enum": ["page", "video", "gif"] },
+        "name": { "type": "string" },
+        "sha256": { "type": ["string", "null"] },
+        "frame": { "type": "object", "required": ["width", "height"], "properties": { "width": { "type": "number" }, "height": { "type": "number" } } },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "nativeFps": { "type": ["number", "null"] },
+        "nativeDurationMs": { "type": ["number", "null"] },
+        "range": { "type": "object", "required": ["startMs", "endMs"], "properties": { "startMs": { "type": "number" }, "endMs": { "type": "number" } } },
+        "region": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/rect" }] },
+        "background": { "type": ["string", "null"], "pattern": "^#[0-9a-fA-F]{6}$" },
+        "capture": { "type": ["object", "null"] }
+      }
+    },
+    "timeline": { "type": "object", "required": ["durationMs"], "properties": { "durationMs": { "type": "number", "minimum": 0 } } },
+    "elements": { "type": "array", "items": { "$ref": "#/$defs/element" } },
+    "stagger": { "type": "array", "items": { "type": "object" } },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "provenance": { "enum": ["measured", "estimated", "unavailable", "authored"] },
+    "rect": {
+      "type": "object",
+      "required": ["x", "y", "width", "height"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "width": { "type": "number" }, "height": { "type": "number" } }
+    },
+    "time": {
+      "type": "object",
+      "required": ["value", "provenance"],
+      "properties": {
+        "value": { "type": "number", "minimum": 0, "maximum": 600000 },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "uncertaintyMs": { "type": "number", "minimum": 0 },
+        "note": { "type": "string" }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": ["id", "name", "selector", "bounds", "tracks", "unavailable"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,80}$" },
+        "name": { "type": "string" },
+        "selector": { "type": "string", "maxLength": 300 },
+        "bounds": {
+          "type": "object",
+          "required": ["value", "provenance"],
+          "properties": { "value": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/rect" }] }, "provenance": { "$ref": "#/$defs/provenance" } }
+        },
+        "tracks": { "type": "array", "items": { "$ref": "#/$defs/track" } },
+        "unavailable": {
+          "type": "array",
+          "items": { "type": "object", "required": ["property", "reason"], "properties": { "property": { "type": "string" }, "reason": { "type": "string" } } }
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "required": ["property", "unit", "delayMs", "durationMs", "easing", "keyframes", "samples"],
+      "properties": {
+        "property": { "enum": ["translateX", "translateY", "scale", "scaleX", "scaleY", "rotate", "opacity"] },
+        "unit": { "enum": ["px", "ratio", "deg", "alpha"] },
+        "delayMs": { "$ref": "#/$defs/time" },
+        "durationMs": { "$ref": "#/$defs/time" },
+        "easing": {
+          "type": "object",
+          "required": ["value", "provenance"],
+          "properties": { "value": { "type": ["string", "null"] }, "provenance": { "$ref": "#/$defs/provenance" }, "fit": { "type": "object" }, "note": { "type": "string" } }
+        },
+        "keyframes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2000,
+          "items": {
+            "type": "object",
+            "required": ["offset", "value", "provenance"],
+            "properties": {
+              "offset": { "type": "number", "minimum": 0, "maximum": 1 },
+              "value": { "type": "number" },
+              "provenance": { "$ref": "#/$defs/provenance" },
+              "easing": { "type": "string" }
+            }
+          }
+        },
+        "samples": {
+          "type": "object",
+          "required": ["provenance", "values"],
+          "properties": {
+            "provenance": { "$ref": "#/$defs/provenance" },
+            "values": {
+              "type": "array",
+              "items": { "type": "object", "required": ["t", "v"], "properties": { "t": { "type": "number" }, "v": { "type": ["number", "null"] } } }
+            }
+          }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
