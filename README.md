@@ -218,17 +218,6 @@ Then ask, for example:
 
 The skill has been written for Claude Code and has not yet been tested with other agents.
 
-## How this differs from reanimate
-
-[reanimate](https://github.com/NiazMorshed2007/reanimate) by Niaz Morshed inspired the capture, specify, build, verify loop. It is an agent skill, run with Bun, for cloning motion from live sites and recordings, including canvas, WebGL and WebGPU tracing, with an agent iterating until the clone matches. FrameSleuth is a separate implementation and shares none of its code or assets.
-
-- **Understanding over cloning.** The output is a motion spec to apply to your own design.
-- **Provenance in the data.** Each value is labelled measured, estimated, unavailable or authored, in a versioned, validated format.
-- **A tool without an agent.** A Node.js CLI with `analyze`, `compare` and `export`; the skill is a layer on top.
-- **An interactive timeline** to edit values and preview them.
-- **Estimates from video** of position, scale, rotation and opacity for simple flat-background scenes, with uncertainty.
-- **Narrower on purpose.** Local pages only for now; no GPU tracing. reanimate is far more capable for WebGL, canvas and live sites.
-
 ## Troubleshooting
 
 | Problem | Fix |
