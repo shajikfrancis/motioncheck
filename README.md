@@ -24,7 +24,13 @@ Prerequisites:
 - [FFmpeg](https://ffmpeg.org/download.html) (`ffmpeg` and `ffprobe`) on your `PATH`, needed for MP4 and GIF input. You can set `FRAMESLEUTH_FFMPEG` and `FRAMESLEUTH_FFPROBE` to full paths instead
 - About 300 MB of disk space for Playwright's Chromium
 
-From a clone of this repository:
+```sh
+git clone https://github.com/shajikfrancis/framesleuth.git
+```
+
+```sh
+cd framesleuth
+```
 
 ```sh
 npm ci
@@ -263,7 +269,7 @@ The skill has been written for Claude Code and has not yet been tested with othe
 
 **General**
 - Viewer preview uses rectangular crops of the resting frame, so rounded or nested elements can show edges or a still copy underneath. It leaves out static content.
-- Developed and tested on Windows 11. CI is configured for Ubuntu and Windows but has not run until the repository is published. macOS is untested.
+- Developed and tested on Windows 11. CI is configured for Ubuntu and Windows; see the repository's Actions tab for current results. macOS is untested.
 
 ## Privacy, safety and ethics
 

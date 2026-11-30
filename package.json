@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Inspect how UI motion works: capture or import it, get a Motion JSON spec with labelled uncertainty, compare timing, and export CSS or Web Animations code.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shajikfrancis/framesleuth.git"
+  },
+  "homepage": "https://github.com/shajikfrancis/framesleuth#readme",
+  "bugs": {
+    "url": "https://github.com/shajikfrancis/framesleuth/issues"
+  },
   "type": "module",
   "bin": {
     "framesleuth": "dist/cli/main.js"
