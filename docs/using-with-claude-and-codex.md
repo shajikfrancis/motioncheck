@@ -217,9 +217,49 @@ To remove the skill, delete its `framesleuth` folder from the location in the ta
 | Problem | What to do |
 |---|---|
 | The skill is not listed | Check that the path ends in `skills\framesleuth\SKILL.md`, then restart the agent |
-| `framesleuth` is not recognized | Open a new terminal after `npm link`, or give the agent the path to `dist\cli\main.js` |
+| `framesleuth` is not recognized | Open a new terminal after `npm link`. If that does not help, see [Command not recognized](#command-not-recognized) |
 | `Playwright's Chromium is not installed` | Run `npm run setup:browser` in the FrameSleuth folder |
 | `ffmpeg was not found` | Install FFmpeg and open a new terminal |
 | The agent answers without running FrameSleuth | Name the skill at the start of your request and ask for the commands it ran |
 
 More fixes are in the [README troubleshooting table](../README.md#troubleshooting).
+
+### Command not recognized
+
+If `npm link` succeeded but PowerShell says `framesleuth` or `framesleuth.cmd` "is not recognized", npm's global folder is probably not on your `PATH`. Find that folder (on Windows it is usually `%APPDATA%\npm`):
+
+```powershell
+npm prefix -g
+```
+
+Check that it contains `framesleuth.cmd`:
+
+```powershell
+Test-Path "$(npm prefix -g)\framesleuth.cmd"
+```
+
+If this shows `False`, run `npm link` again from the FrameSleuth folder. If it shows `True`, add the folder for the current PowerShell window:
+
+```powershell
+$env:Path += ";$(npm prefix -g)"
+```
+
+```powershell
+framesleuth.cmd --version
+```
+
+To keep the fix:
+
+1. Press **Start**, search for **Edit environment variables for your account**, and open it.
+2. Under **User variables**, select **Path** and click **Edit**. If there is no `Path` entry, click **New** and name it `Path`.
+3. Add the folder that `npm prefix -g` printed, and keep the existing entries. Other commands installed globally in that folder become available too.
+4. Click **OK** to close the windows.
+5. Fully quit and reopen your terminal, editor and coding agent so they read the new `PATH`. If the command is still not found, sign out of Windows and back in.
+
+If you would rather not change `PATH`, run the command by its full path:
+
+```powershell
+& "$(npm prefix -g)\framesleuth.cmd" --version
+```
+
+You can also give your agent the clone's location, and it can run `node <that folder>\dist\cli\main.js`.
