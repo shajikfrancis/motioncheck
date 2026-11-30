@@ -61,7 +61,7 @@ export function installClock(): void {
     }
   };
 
-  w.__framesleuthClock = {
+  w.__motioncheckClock = {
     now: () => now,
     /** Lets the browser run a real rendering step, which is when animation events are delivered. */
     rendered: () => new Promise<void>((done) => nativeFrame(() => nativeFrame(() => done()))),

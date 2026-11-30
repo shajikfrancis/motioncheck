@@ -1,13 +1,13 @@
 # Motion JSON, version 1.0
 
-`motion.json` is FrameSleuth's description of how something moved. A machine-readable
+`motion.json` is MotionCheck's description of how something moved. A machine-readable
 schema is in [`schema/motion.schema.json`](../schema/motion.schema.json). The validator in
 `src/core/validate.ts` is stricter than the schema: it also parses every easing and
 selector, and checks keyframe order and unique ids.
 
 ## Versioning
 
-`format` is always `framesleuth.motion`. `version` is `major.minor`:
+`format` is always `motioncheck.motion`. `version` is `major.minor`:
 
 - **minor** adds optional fields. Readers of the same major version accept the file.
 - **major** changes or removes meaning. Readers refuse a major version they do not know.

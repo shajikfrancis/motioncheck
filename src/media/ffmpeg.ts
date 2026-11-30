@@ -8,13 +8,13 @@ import { frameName, type FrameRef } from "./frame-set.js";
 const run = promisify(execFile);
 
 async function tool(name: "ffmpeg" | "ffprobe", args: string[]): Promise<string> {
-  const binary = process.env[`FRAMESLEUTH_${name.toUpperCase()}`] || name;
+  const binary = process.env[`MOTIONCHECK_${name.toUpperCase()}`] || name;
   try {
     const { stdout } = await run(binary, args, { maxBuffer: 32 * 1024 * 1024, windowsHide: true });
     return stdout;
   } catch (error: any) {
     if (error.code === "ENOENT") {
-      throw new Error(`${name} was not found. Install FFmpeg and put it on PATH, or set FRAMESLEUTH_${name.toUpperCase()} to its full path.`);
+      throw new Error(`${name} was not found. Install FFmpeg and put it on PATH, or set MOTIONCHECK_${name.toUpperCase()} to its full path.`);
     }
     const detail = String(error.stderr || error.message).trim().split(/\r?\n/).slice(-4).join("\n");
     throw new Error(`${name} failed:\n${detail}`);

@@ -14,7 +14,7 @@ export function cli(...args) {
 
 export function ok(...args) {
   const result = cli(...args);
-  if (result.code !== 0) throw new Error(`framesleuth ${args.join(" ")} exited ${result.code}\n${result.stdout}\n${result.stderr}`);
+  if (result.code !== 0) throw new Error(`motioncheck ${args.join(" ")} exited ${result.code}\n${result.stdout}\n${result.stderr}`);
   return result;
 }
 

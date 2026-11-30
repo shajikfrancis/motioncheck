@@ -1,9 +1,9 @@
 ---
-name: framesleuth
-description: Inspect how a UI animation works and rebuild the idea as an original animation, verified with the FrameSleuth CLI. Use when the user wants to understand or match the timing, easing, stagger, transforms or opacity of a local page, MP4 or GIF; asks why their motion feels different from a reference; or wants a motion spec, a CSS or Web Animations export, or a motion regression check.
+name: motioncheck
+description: Inspect how a UI animation works and rebuild the idea as an original animation, verified with the MotionCheck CLI. Use when the user wants to understand or match the timing, easing, stagger, transforms or opacity of a local page, MP4 or GIF; asks why their motion feels different from a reference; or wants a motion spec, a CSS or Web Animations export, or a motion regression check.
 ---
 
-# FrameSleuth
+# MotionCheck
 
 Learn how the reference moves, apply that to the user's own design, and show with
 numbers how close it is. The deliverable is original code plus evidence.
@@ -16,16 +16,16 @@ numbers how close it is. The deliverable is original code plus evidence.
   not copy and offer to match the motion on the user's design.
 - **Never upgrade a label.** Report values as `measured`, `estimated` (with its ± and
   confidence) or `unavailable`. Never present an estimated easing as the original one.
-- **Local only.** FrameSleuth captures local files and localhost. For a remote reference,
+- **Local only.** MotionCheck captures local files and localhost. For a remote reference,
   ask the user for a screen recording they are allowed to share. Do not work around this.
 - **Do not loosen tolerances to pass.** Report what still differs.
 
 ## 0. Set up
 
-`framesleuth` below means the installed command, or `node <framesleuth repo>/dist/cli/main.js`.
+`motioncheck` below means the installed command, or `node <motioncheck repo>/dist/cli/main.js`.
 Needs Node 22+, FFmpeg for media, and Playwright's Chromium (`npm run setup:browser` in the
-FrameSleuth repo). Check with `framesleuth --version`; ask the user for the repo path if
-needed. Work in `.framesleuth/<name>/` in the user's project and suggest ignoring it in Git.
+MotionCheck repo). Check with `motioncheck --version`; ask the user for the repo path if
+needed. Work in `.motioncheck/<name>/` in the user's project and suggest ignoring it in Git.
 
 State the target (which elements, which trigger, which time range), the destination files,
 and the project's existing animation stack. Ask only if two readings would lead to
@@ -36,8 +36,8 @@ different work.
 Local page (prefer this when there is a choice; it can be measured):
 
 ```sh
-framesleuth analyze path/to/reference.html --out .framesleuth/name/ref --end 1500ms
-framesleuth analyze http://localhost:5173/route --trigger hover --target "<selector>" --out .framesleuth/name/ref
+motioncheck analyze path/to/reference.html --out .motioncheck/name/ref --end 1500ms
+motioncheck analyze http://localhost:5173/route --trigger hover --target "<selector>" --out .motioncheck/name/ref
 ```
 
 Add `data-motion="name"` to the elements, or pass `--track "<selector>"` (repeatable).
@@ -45,7 +45,7 @@ Add `data-motion="name"` to the elements, or pass `--track "<selector>"` (repeat
 MP4 or GIF:
 
 ```sh
-framesleuth analyze clip.mp4 --start 200ms --end 1400ms --region x,y,w,h --out .framesleuth/name/ref
+motioncheck analyze clip.mp4 --start 200ms --end 1400ms --region x,y,w,h --out .motioncheck/name/ref
 ```
 
 Then:
@@ -58,7 +58,7 @@ Then:
 
 ## 2. Write the motion spec
 
-Create `.framesleuth/name/spec.md`:
+Create `.motioncheck/name/spec.md`:
 
 | element | trigger | property | from → to | delay | duration | easing | provenance |
 |---|---|---|---|---|---|---|---|
@@ -73,10 +73,10 @@ as `authored`. Describe the reduced-motion behavior here too.
 - Give animated elements `data-motion` names, ideally matching the spec.
 - Move only what the spec says. Prefer `translate`, `scale`, `rotate` and `opacity`.
 - Scale distances to the new element sizes if that suits the design, and record it.
-- `framesleuth export <ref>` gives a starting point in CSS or WAAPI. Treat estimated
+- `motioncheck export <ref>` gives a starting point in CSS or WAAPI. Treat estimated
   exports as a draft: check selectors, round sensibly, and delete tracks that are noise.
 - Always ship reduced motion. Start from the exported variant and read
-  `docs/reduced-motion.md` in the FrameSleuth repo. If a removed effect carried
+  `docs/reduced-motion.md` in the MotionCheck repo. If a removed effect carried
   meaning, add a still cue instead.
 
 ## 4. Verify
@@ -84,8 +84,8 @@ as `authored`. Describe the reduced-motion behavior here too.
 Capture your build with the **same** trigger, viewport, fps and range:
 
 ```sh
-framesleuth analyze <your page> --out .framesleuth/name/candidate --end 1500ms
-framesleuth compare .framesleuth/name/ref .framesleuth/name/candidate --motion-only --out .framesleuth/name/report
+motioncheck analyze <your page> --out .motioncheck/name/candidate --end 1500ms
+motioncheck compare .motioncheck/name/ref .motioncheck/name/candidate --motion-only --out .motioncheck/name/report
 ```
 
 `--motion-only` ignores pixels and resting layout, which differ in an original design.
@@ -99,7 +99,7 @@ Exit code 0 is a match, 1 means differences or inconclusive, 2 is an error. Read
 `report.md`: check that capture settings agree, fix the largest difference first, and
 capture again. For a video reference, a pass means "within the estimate's uncertainty",
 not "identical". Also capture with `--reduced-motion reduce` and confirm only short fades
-remain. To let the user judge by eye: `framesleuth view <ref> <candidate>` (long-running;
+remain. To let the user judge by eye: `motioncheck view <ref> <candidate>` (long-running;
 give them the printed URL).
 
 Stop after about five rounds. If something still differs, report it with its numbers.

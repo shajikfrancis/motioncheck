@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "FrameSleuth Motion JSON 1.x",
+  "title": "MotionCheck Motion JSON 1.x",
   "type": "object",
   "required": ["format", "version", "generator", "source", "timeline", "elements", "stagger", "warnings"],
   "properties": {
-    "format": { "const": "framesleuth.motion" },
+    "format": { "const": "motioncheck.motion" },
     "version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
     "generator": {
       "type": "object",

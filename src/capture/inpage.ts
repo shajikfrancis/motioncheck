@@ -178,20 +178,20 @@ export function installController(selectors: string[]): { elements: TrackedEleme
 
   /** Brings animations to `now`, then picks up anything chained from a finish event. */
   const update = async (now: number, exact: boolean) => {
-    for (let i = 0; i < 4 && sync(now, exact); i++) await w.__framesleuthClock.rendered();
+    for (let i = 0; i < 4 && sync(now, exact); i++) await w.__motioncheckClock.rendered();
     if (document.getAnimations().some((a) => !live.has(a) && !ignored.has(a))) sync(now, false);
   };
   let origin = 0;
 
-  w.__framesleuth = {
+  w.__motioncheck = {
     /** Marks the current virtual time as t = 0 and registers what the trigger started. */
     begin: async () => {
-      origin = w.__framesleuthClock.now();
+      origin = w.__motioncheckClock.now();
       await update(0, true);
     },
     /** Moves to t, keeping animations in step after every timer and frame callback on the way. */
     goTo: async (t: number) => {
-      await w.__framesleuthClock.advance(origin + t, (time: number) => update(time - origin, true));
+      await w.__motioncheckClock.advance(origin + t, (time: number) => update(time - origin, true));
       await update(t, false);
     },
     /** Completes everything already running, so only motion caused by the trigger is recorded. */

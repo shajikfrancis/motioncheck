@@ -42,11 +42,11 @@ test("the static server stays inside its root and checks the Host header", async
   assert.equal(await status("attacker.example"), 403);
 });
 
-test("an existing frames folder FrameSleuth did not write is left alone", () => {
+test("an existing frames folder MotionCheck did not write is left alone", () => {
   const dir = mkdtempSync(join(tmpdir(), "fs-out-"));
   mkdirSync(join(dir, "frames"));
   writeFileSync(join(dir, "frames", "holiday.png"), "x");
-  assert.throws(() => prepareOutput(dir), /not written by FrameSleuth/);
+  assert.throws(() => prepareOutput(dir), /not written by MotionCheck/);
   assert.ok(existsSync(join(dir, "frames", "holiday.png")));
   rmSync(dir, { recursive: true, force: true });
 });

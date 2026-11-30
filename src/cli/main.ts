@@ -12,18 +12,18 @@ import { serveViewer } from "../viewer/server.js";
 import { oneOf, parseNumber, parseRegion, parseTime, parseViewport, UsageError } from "./args.js";
 
 const HELP: Record<string, string> = {
-  main: `FrameSleuth ${VERSION}: find out how UI motion works.
+  main: `MotionCheck ${VERSION}: find out how UI motion works.
 
-Usage: framesleuth <command> [options]
+Usage: motioncheck <command> [options]
 
   analyze <input>                Capture a local page or import an MP4/GIF, and write Motion JSON
   compare <reference> <candidate> Compare two analyses (directories or motion.json files)
   export  <analysis|motion.json>  Write CSS keyframes and Web Animations API code
   view    <reference> [candidate] Open the local timeline viewer
 
-framesleuth <command> --help shows the options of one command.
+motioncheck <command> --help shows the options of one command.
 Exit codes: 0 success or match, 1 compare found differences or was inconclusive, 2 error.`,
-  analyze: `framesleuth analyze <input> --out <dir> [options]
+  analyze: `motioncheck analyze <input> --out <dir> [options]
 
 <input>: an .mp4 or .gif file, a local .html page, or a localhost URL.
 
@@ -42,7 +42,7 @@ Pages only:
   --color-scheme light|dark
   --reduced-motion no-preference|reduce
   --root <dir>            folder the local server exposes (default: current folder if it holds the page)`,
-  compare: `framesleuth compare <reference> <candidate> [options]
+  compare: `motioncheck compare <reference> <candidate> [options]
 
   --out <dir>               report folder (default out/compare)
   --timing-tolerance <ms>   default 20, widened by the uncertainty of estimates
@@ -52,14 +52,14 @@ Pages only:
   --motion-only             compare timing and values only; use when your design differs on purpose
   --match <ref>=<candidate> pair two element ids that differ; repeatable
   --json                    print the report as JSON`,
-  export: `framesleuth export <analysis dir | motion.json> [options]
+  export: `motioncheck export <analysis dir | motion.json> [options]
 
   --out <dir>                           default: <analysis dir>/export
   --format css|waapi|all                default all
   --reduced-motion include|only|off     default include
   --scope <class>|none                  ancestor class that starts CSS motion
-                                        (default: none for load, framesleuth-play for hover and click)`,
-  view: `framesleuth view <reference> [candidate] [--port 4777]
+                                        (default: none for load, motioncheck-play for hover and click)`,
+  view: `motioncheck view <reference> [candidate] [--port 4777]
 
 Serves the timeline viewer on 127.0.0.1 only. Press Ctrl+C to stop.`,
 };
@@ -197,7 +197,7 @@ function runExport(positionals: string[], v: Record<string, any>): number {
 async function runView(positionals: string[], v: Record<string, any>): Promise<number> {
   if (positionals.length < 1 || positionals.length > 2) throw new UsageError("view needs <reference> and optionally <candidate>");
   const viewer = await serveViewer(positionals[0], positionals[1], parseNumber(v.port ?? "4777", "--port", 0, 65535));
-  console.log(`FrameSleuth viewer: ${viewer.url}\nPress Ctrl+C to stop.`);
+  console.log(`MotionCheck viewer: ${viewer.url}\nPress Ctrl+C to stop.`);
   await new Promise<void>((done) => {
     for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => done());
   });
@@ -233,7 +233,7 @@ export async function main(argv: string[]): Promise<number> {
     if (command === "export") return runExport(parsed.positionals, values);
     return await runView(parsed.positionals, values);
   } catch (error: any) {
-    console.error(`framesleuth: ${error.message}`);
+    console.error(`motioncheck: ${error.message}`);
     if (error instanceof UsageError) console.error(`\n${HELP[command] ?? HELP.main}`);
     return 2;
   }

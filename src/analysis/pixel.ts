@@ -146,7 +146,7 @@ export function analyzePixels(input: PixelInput): MotionDoc {
   return {
     format: MOTION_FORMAT,
     version: MOTION_VERSION,
-    generator: { name: "framesleuth", version: VERSION, method: "pixel-estimation" },
+    generator: { name: "motioncheck", version: VERSION, method: "pixel-estimation" },
     source: { ...source, background: hex },
     timeline: { durationMs: source.range.endMs },
     elements,

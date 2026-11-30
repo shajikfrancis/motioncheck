@@ -120,7 +120,7 @@ export function analyzeDom(capture: PageSamples): MotionDoc {
     if (layout("width") > 0.5 || layout("height") > 0.5) unavailable.push({ property: "size", reason: "Layout size changes over time; width and height are not Motion JSON tracks." });
     if (!scaled && (drift("x") > 1 || drift("y") > 1)) unavailable.push({ property: "layout-position", reason: "The element also moves through layout; exports will not reproduce that part." });
     const others = [...new Set(own.flatMap((a) => a.properties))].filter((p) => !SUPPORTED_CSS.includes(p));
-    for (const property of others) unavailable.push({ property, reason: "Animated by the source but outside what FrameSleuth analyses." });
+    for (const property of others) unavailable.push({ property, reason: "Animated by the source but outside what MotionCheck analyses." });
 
     const rest = rows[rows.length - 1].raw;
     const last = parts[parts.length - 1];
@@ -146,7 +146,7 @@ export function analyzeDom(capture: PageSamples): MotionDoc {
   return {
     format: MOTION_FORMAT,
     version: MOTION_VERSION,
-    generator: { name: "framesleuth", version: VERSION, method: "dom-sampling" },
+    generator: { name: "motioncheck", version: VERSION, method: "dom-sampling" },
     source: capture.source,
     timeline: { durationMs: capture.source.range.endMs },
     elements,

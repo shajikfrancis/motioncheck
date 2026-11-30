@@ -21,11 +21,11 @@ export function frameName(index: number): string {
   return `frames/${String(index).padStart(5, "0")}.png`;
 }
 
-/** Creates (or empties) the frames folder. Only FrameSleuth's own outputs are removed. */
+/** Creates (or empties) the frames folder. Only MotionCheck's own outputs are removed. */
 export function prepareOutput(dir: string): void {
   const frames = join(dir, "frames");
   if (existsSync(frames) && !existsSync(join(dir, MANIFEST))) {
-    throw new Error(`${frames} already exists but was not written by FrameSleuth; choose another --out directory`);
+    throw new Error(`${frames} already exists but was not written by MotionCheck; choose another --out directory`);
   }
   rmSync(frames, { recursive: true, force: true });
   mkdirSync(frames, { recursive: true });

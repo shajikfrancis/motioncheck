@@ -14,7 +14,7 @@ reduce it. Browsers expose that as `prefers-reduced-motion: reduce`.
 
 This is a starting point, not an accessibility guarantee. If a removed effect carried
 information, such as confirming a click, replace it with a still cue: a color, outline
-or text change. FrameSleuth cannot invent that for you. The demo's own variant does:
+or text change. MotionCheck cannot invent that for you. The demo's own variant does:
 hover shows an outline, and click gives one brief dim.
 
 ## Applying it to CSS exports
@@ -23,7 +23,7 @@ The default `motion.css` already contains the override:
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  [data-motion="card-tide"] { animation: fs-card-tide-reduced-opacity 150ms linear 0ms 1 normal both; }
+  [data-motion="card-tide"] { animation: mc-card-tide-reduced-opacity 150ms linear 0ms 1 normal both; }
 }
 ```
 
@@ -33,7 +33,7 @@ Keep the block with the rules it overrides, and load it after them. Other option
   no media query, for apps that have their own setting. Load it instead of the full file.
 - `--reduced-motion off` leaves the override out. Only do this if you provide your own.
 
-For hover and click exports, the rules apply under `.framesleuth-play` (change it with
+For hover and click exports, the rules apply under `.motioncheck-play` (change it with
 `--scope`), so add that class on the event either way.
 
 ## Applying it to WAAPI exports

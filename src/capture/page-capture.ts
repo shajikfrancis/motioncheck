@@ -56,7 +56,7 @@ async function launch(): Promise<Browser> {
 
 const advance = (page: Page, ms: number) =>
   page.evaluate(async (by) => {
-    const clock = (window as any).__framesleuthClock;
+    const clock = (window as any).__motioncheckClock;
     await clock.advance(clock.now() + by);
     await clock.rendered();
   }, ms);
@@ -65,7 +65,7 @@ async function settle(page: Page): Promise<void> {
   await advance(page, SETTLE_MS);
   // Twice: finishing one animation may start the next.
   for (let i = 0; i < 2; i++) {
-    await page.evaluate(() => (window as any).__framesleuth.settle());
+    await page.evaluate(() => (window as any).__motioncheck.settle());
     await advance(page, 100);
   }
 }
@@ -147,12 +147,12 @@ export async function capturePage(options: PageCaptureOptions): Promise<PageSamp
 
     const samples: PageSamples["samples"] = [];
     const frames: FrameRef[] = [];
-    await page.evaluate(() => (window as any).__framesleuth.begin() as Promise<void>);
+    await page.evaluate(() => (window as any).__motioncheck.begin() as Promise<void>);
     for (let k = 0; k <= total; k++) {
       const t = Math.round((k * 1_000_000) / fps) / 1000;
-      if (k > 0) await page.evaluate((to) => (window as any).__framesleuth.goTo(to) as Promise<void>, t);
+      if (k > 0) await page.evaluate((to) => (window as any).__motioncheck.goTo(to) as Promise<void>, t);
       if (k < first) continue;
-      const raw = await page.evaluate(() => (window as any).__framesleuth.sample() as Record<string, RawElementSample>);
+      const raw = await page.evaluate(() => (window as any).__motioncheck.sample() as Record<string, RawElementSample>);
       if (region) {
         for (const sample of Object.values(raw)) {
           sample.centerX -= region.x;
@@ -166,7 +166,7 @@ export async function capturePage(options: PageCaptureOptions): Promise<PageSamp
     }
 
     const result = await page.evaluate(() => {
-      const c = (window as any).__framesleuth;
+      const c = (window as any).__motioncheck;
       return { animations: c.declared() as RawAnimation[], running: c.running() as number, untracked: c.untracked() as number, background: c.background() as string };
     });
     if (result.running) warnings.push(`${result.running} animation(s) were still running at ${endMs} ms; raise --end to see them finish.`);

@@ -11,7 +11,7 @@ if (!dir || !name) {
 }
 const manifest = JSON.parse(readFileSync(join(dir, "frames.json"), "utf8"));
 mkdirSync(dirname(name), { recursive: true });
-const ffmpeg = process.env.FRAMESLEUTH_FFMPEG || "ffmpeg";
+const ffmpeg = process.env.MOTIONCHECK_FFMPEG || "ffmpeg";
 const input = ["-v", "error", "-y", "-framerate", String(manifest.source.fps), "-i", join(dir, "frames", "%05d.png")];
 
 execFileSync(ffmpeg, [...input, "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", `${name}.mp4`], { stdio: "inherit" });

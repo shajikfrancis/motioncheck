@@ -17,7 +17,7 @@ export const METRICS: Record<string, string> = {
 };
 
 export interface Report {
-  format: "framesleuth.report";
+  format: "motioncheck.report";
   version: "1.0";
   verdict: "match" | "different" | "inconclusive";
   reasons: string[];
@@ -70,7 +70,7 @@ export function compareRuns(
   let frames: FrameComparison | null = null;
   let skipped: string | null = null;
   if (options.motion?.ignoreLayout) skipped = "Motion-only comparison was requested.";
-  else if (differences.some((d) => d.effect === "blocks-pixels")) skipped = "The frame sizes differ. FrameSleuth does not resize frames to force a comparison.";
+  else if (differences.some((d) => d.effect === "blocks-pixels")) skipped = "The frame sizes differ. MotionCheck does not resize frames to force a comparison.";
   else if (!reference.frames || !candidate.frames) skipped = "One side is a Motion JSON file without captured frames.";
   else {
     frames = compareFrames(
@@ -101,7 +101,7 @@ export function compareRuns(
   }
 
   const report: Report = {
-    format: "framesleuth.report",
+    format: "motioncheck.report",
     version: "1.0",
     verdict,
     reasons,
@@ -119,7 +119,7 @@ export function compareRuns(
 }
 
 export function toMarkdown(r: Report): string {
-  const lines: string[] = [`# FrameSleuth comparison: ${r.verdict.toUpperCase()}`, "", ...r.reasons.map((x) => `- ${x}`), ""];
+  const lines: string[] = [`# MotionCheck comparison: ${r.verdict.toUpperCase()}`, "", ...r.reasons.map((x) => `- ${x}`), ""];
   const src = r.settings.reference;
   const cap = src.capture;
   lines.push(

@@ -1,10 +1,10 @@
-# FrameSleuth
+# MotionCheck
 
 **Find out how a piece of UI motion works, with every number labelled as measured, estimated or unavailable.**
 
-FrameSleuth is a command-line tool and a coding-agent skill. It captures a local page or imports an MP4 or GIF, describes the motion (timing, easing, transforms, opacity, stagger) in a versioned [Motion JSON](docs/motion-json.md) file, compares your version with the reference, and exports CSS keyframes or Web Animations API code. Everything runs on your machine.
+MotionCheck is a command-line tool and a coding-agent skill. It captures a local page or imports an MP4 or GIF, describes the motion (timing, easing, transforms, opacity, stagger) in a versioned [Motion JSON](docs/motion-json.md) file, compares your version with the reference, and exports CSS keyframes or Web Animations API code. Everything runs on your machine.
 
-![The FrameSleuth timeline viewer showing reference, candidate, changed pixels and an edit preview](docs/viewer.png)
+![The MotionCheck timeline viewer showing reference, candidate, changed pixels and an edit preview](docs/viewer.png)
 
 ## What it can and cannot know
 
@@ -21,8 +21,10 @@ A fourth label, **authored**, marks values you edit by hand.
 Prerequisites:
 
 - Node.js 22 or later
-- [FFmpeg](https://ffmpeg.org/download.html) (`ffmpeg` and `ffprobe`) on your `PATH`, needed for MP4 and GIF input. You can set `FRAMESLEUTH_FFMPEG` and `FRAMESLEUTH_FFPROBE` to full paths instead
+- [FFmpeg](https://ffmpeg.org/download.html) (`ffmpeg` and `ffprobe`) on your `PATH`, needed for MP4 and GIF input. You can set `MOTIONCHECK_FFMPEG` and `MOTIONCHECK_FFPROBE` to full paths instead
 - About 300 MB of disk space for Playwright's Chromium
+
+The GitHub repository is still named `framesleuth`, so the address and folder below use that name. The tool and its command are MotionCheck and `motioncheck`.
 
 ```sh
 git clone https://github.com/shajikfrancis/framesleuth.git
@@ -40,7 +42,7 @@ npm run build
 
 On Linux, if Chromium fails to start, run `npx playwright install --with-deps chromium`.
 
-The package is not published to npm. Run the CLI with `node dist/cli/main.js`, or run `npm link` once to get a `framesleuth` command.
+The package is not published to npm. Run the CLI with `node dist/cli/main.js`, or run `npm link` once to get a `motioncheck` command.
 
 ## Quick start
 
@@ -120,7 +122,7 @@ node dist/cli/main.js analyze out/media/tidepool.mp4 --out out/from-mp4
 
 ### Your own pages
 
-Mark the elements you care about with `data-motion="name"`, or pass `--track "<css selector>"` (repeatable). A local `.html` file is served on `127.0.0.1` for the capture; a dev server works as `http://localhost:5173/...`. `framesleuth analyze --help` lists every option.
+Mark the elements you care about with `data-motion="name"`, or pass `--track "<css selector>"` (repeatable). A local `.html` file is served on `127.0.0.1` for the capture; a dev server works as `http://localhost:5173/...`. `motioncheck analyze --help` lists every option.
 
 ## Sample output
 
@@ -143,7 +145,7 @@ The same card imported from an MP4 of that capture. The true values are 260 ms, 
     translateY 31.716 → 0 px | delay 262.5 ±16.7 ms (estimated), duration 512.5 ±175 ms | easing cubic-bezier(0.22, 1, 0.36, 1) (estimated, low confidence)
 ```
 
-This is a favourable case: flat colours, a plain background, clean encoding, and a curve that is on FrameSleuth's candidate list. Expect worse from real recordings.
+This is a favourable case: flat colours, a plain background, clean encoding, and a curve that is on MotionCheck's candidate list. Expect worse from real recordings.
 
 `compare` on the variant:
 
@@ -164,7 +166,7 @@ Timestamps with the largest frame differences:
 
 ## Reading a comparison
 
-`compare` writes `report.md`, `report.json` and diff images of the worst frames. Frames are paired by identical timestamp. FrameSleuth never auto-aligns or resizes, because either would hide the errors you are looking for.
+`compare` writes `report.md`, `report.json` and diff images of the worst frames. Frames are paired by identical timestamp. MotionCheck never auto-aligns or resizes, because either would hide the errors you are looking for.
 
 | Metric | What it measures | Default tolerance (pages / pixel estimates) |
 |---|---|---|
@@ -186,7 +188,7 @@ On the demo this reports one difference: the small icon inside the button, which
 
 ## The viewer
 
-`framesleuth view <reference> [candidate]` serves a local page with:
+`motioncheck view <reference> [candidate]` serves a local page with:
 
 - reference, candidate and changed-pixel panels driven by one clock, with play, speed, scrubbing and frame stepping (arrow keys);
 - a timeline of every track, with the frames that differ marked above the scrubber;
@@ -204,18 +206,18 @@ Both formats include a reduced-motion variant by default. See [docs/reduced-moti
 
 ## Use it as a coding-agent skill
 
-**Step-by-step guide:** [Using FrameSleuth with Claude Code and Codex](docs/using-with-claude-and-codex.md).
+**Step-by-step guide:** [Using MotionCheck with Claude Code and Codex](docs/using-with-claude-and-codex.md).
 
-[`skills/framesleuth/SKILL.md`](skills/framesleuth/SKILL.md) teaches an agent to inspect a reference, write a motion spec, build an original animation, and verify it with FrameSleuth.
+[`skills/motioncheck/SKILL.md`](skills/motioncheck/SKILL.md) teaches an agent to inspect a reference, write a motion spec, build an original animation, and verify it with MotionCheck.
 
-1. Install FrameSleuth as above.
-2. Copy the `skills/framesleuth` folder into your project's `.claude/skills/` (Claude Code), or into the skills folder of another agent that reads `SKILL.md`.
-3. Tell the agent where FrameSleuth is if the `framesleuth` command is not on your `PATH`.
+1. Install MotionCheck as above.
+2. Copy the `skills/motioncheck` folder into your project's `.claude/skills/` (Claude Code), or into the skills folder of another agent that reads `SKILL.md`.
+3. Tell the agent where MotionCheck is if the `motioncheck` command is not on your `PATH`.
 
 Then ask, for example:
 
 ```text
-/framesleuth Study the card entrance in demo/reference/index.html and give my PricingCards component the same rhythm. Keep our colours and layout.
+/motioncheck Study the card entrance in demo/reference/index.html and give my PricingCards component the same rhythm. Keep our colours and layout.
 ```
 
 The skill has been written for Claude Code and has not yet been tested with other agents.
@@ -225,14 +227,14 @@ The skill has been written for Claude Code and has not yet been tested with othe
 | Problem | Fix |
 |---|---|
 | `Playwright's Chromium is not installed` | `npm run setup:browser`. Rerun it after upgrading Playwright |
-| `ffmpeg was not found` | Install FFmpeg and reopen the terminal, or set `FRAMESLEUTH_FFMPEG` and `FRAMESLEUTH_FFPROBE` |
+| `ffmpeg was not found` | Install FFmpeg and reopen the terminal, or set `MOTIONCHECK_FFMPEG` and `MOTIONCHECK_FFPROBE` |
 | `Nothing to track` | Add `data-motion="name"` attributes or pass `--track` |
 | A hover or click capture shows no motion | Check that `--target` matches the element that receives the event, and that the motion starts within the range |
 | `N animation(s) were still running` | Raise `--end` |
 | A page with ES modules fails to load assets | The server root is the current folder when the page is inside it; otherwise the page's folder. Use `--root` |
 | Remote fonts or images are missing | Requests to other hosts are blocked and listed in the warnings. Use local copies you are allowed to use |
 | Video import finds one big element, or too many | Crop with `--region`, trim with `--start` and `--end`, and prefer a flat background |
-| `--out` is refused because `frames` exists | FrameSleuth only replaces frame folders it created. Pick another folder |
+| `--out` is refused because `frames` exists | MotionCheck only replaces frame folders it created. Pick another folder |
 | Viewer port already in use | `--port 0` picks a free port |
 | Frames differ between two machines | Fonts and Chromium builds differ across systems. Capture both sides on the same machine |
 
@@ -253,7 +255,7 @@ The skill has been written for Claude Code and has not yet been tested with othe
 - Elements are anonymous (`el-1`, `el-2`, ...). Nested parts merge into their parent, and static content is left out.
 - "Scale 1", "no translation" and "opacity 1" mean the element's most solid frame. A color change can read as opacity.
 - Rotation is only estimated for clearly elongated shapes.
-- If an element starts invisible, FrameSleuth cannot see its movement start. It assumes the movement shares the fade's timing only when that explains the visible frames, and says so; otherwise that part is unavailable.
+- If an element starts invisible, MotionCheck cannot see its movement start. It assumes the movement shares the fade's timing only when that explains the visible frames, and says so; otherwise that part is unavailable.
 - Easing is chosen from 11 candidate curves. Springs and unusual curves become keyframes with unavailable easing.
 - GIF timing is limited to whole centiseconds. Variable frame rate video is resampled to a constant rate.
 - Limit of 900 frames per run and 24 elements per video.
@@ -289,7 +291,7 @@ npm test
 | `src/compare` | Motion, frame and settings comparison, reports |
 | `src/export` | CSS and WAAPI exporters (browser safe) |
 | `src/viewer` | Local server and timeline app |
-| `src/cli` | The `framesleuth` command |
+| `src/cli` | The `motioncheck` command |
 | `demo` | The original Tidepool demo, its variant, and the export player |
 
 What is planned and not yet built is in the [roadmap](docs/ROADMAP.md).

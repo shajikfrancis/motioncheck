@@ -40,7 +40,7 @@ function readBody(req: IncomingMessage): Promise<string> {
 export async function serveViewer(referencePath: string, candidatePath: string | undefined, port: number): Promise<{ url: string; close(): Promise<void> }> {
   const reference = loadRun(referencePath);
   const candidate = candidatePath ? loadRun(candidatePath) : null;
-  const scratch = mkdtempSync(join(tmpdir(), "framesleuth-view-"));
+  const scratch = mkdtempSync(join(tmpdir(), "motioncheck-view-"));
   let report: Report | null = null;
   if (candidate) report = compareRuns(referencePath, candidatePath!, scratch);
 
@@ -55,7 +55,7 @@ export async function serveViewer(referencePath: string, candidatePath: string |
     if (req.method === "POST" && path === "/api/save") {
       // A custom header and JSON content type force a CORS preflight, which is never granted.
       const sameOrigin = !req.headers.origin || req.headers.origin === `http://${req.headers.host}`;
-      if (!sameOrigin || req.headers["x-framesleuth"] !== "1" || !String(req.headers["content-type"]).startsWith("application/json")) {
+      if (!sameOrigin || req.headers["x-motioncheck"] !== "1" || !String(req.headers["content-type"]).startsWith("application/json")) {
         return void sendJson(res, 403, { error: "Rejected" });
       }
       readBody(req)

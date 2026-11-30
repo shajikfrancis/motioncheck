@@ -16,9 +16,9 @@ export function makeTrack(property, { delay = 0, duration = 300, from = 0, to = 
 
 export function makeDoc(tracks = [makeTrack("translateY", { delay: 100, from: 24, to: 0 })]) {
   return {
-    format: "framesleuth.motion",
+    format: "motioncheck.motion",
     version: "1.0",
-    generator: { name: "framesleuth", version: "0.1.0", method: "dom-sampling" },
+    generator: { name: "motioncheck", version: "0.1.0", method: "dom-sampling" },
     source: {
       kind: "page", name: "x/index.html", sha256: null, frame: { width: 400, height: 300 }, fps: 60, nativeFps: null,
       nativeDurationMs: null, range: { startMs: 0, endMs: 800 }, region: null, background: "#ffffff", capture: null,

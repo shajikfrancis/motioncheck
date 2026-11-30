@@ -513,7 +513,7 @@ async function start(): Promise<void> {
   $("save").onclick = async () => {
     const result = await fetch("/api/save", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-framesleuth": "1" },
+      headers: { "content-type": "application/json", "x-motioncheck": "1" },
       body: JSON.stringify({ base, motion: edited }),
     });
     const body = await result.json();

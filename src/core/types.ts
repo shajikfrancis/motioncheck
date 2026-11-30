@@ -3,7 +3,7 @@
  * This file (and all of src/core) must stay browser safe: no Node imports.
  */
 
-export const MOTION_FORMAT = "framesleuth.motion";
+export const MOTION_FORMAT = "motioncheck.motion";
 export const MOTION_VERSION = "1.0";
 
 /**
@@ -138,7 +138,7 @@ export interface Stagger {
 export interface MotionDoc {
   format: typeof MOTION_FORMAT;
   version: string;
-  generator: { name: "framesleuth"; version: string; method: "dom-sampling" | "pixel-estimation" };
+  generator: { name: "motioncheck"; version: string; method: "dom-sampling" | "pixel-estimation" };
   source: SourceInfo;
   timeline: { durationMs: number };
   elements: MotionElement[];

@@ -1,4 +1,4 @@
-// Runs FrameSleuth output in the demo markup, without the original motion.css or interactions.js.
+// Runs MotionCheck output in the demo markup, without the original motion.css or interactions.js.
 //   ?css=<path to motion.css>   or   ?js=<path to motion.waapi.js>
 //   &trigger=load|hover|click   (match the trigger the motion was captured with)
 const params = new URLSearchParams(location.search);
@@ -40,14 +40,14 @@ if (params.has("css")) {
   });
   if (trigger !== "load") {
     onTrigger(() => {
-      document.body.classList.remove("framesleuth-play");
+      document.body.classList.remove("motioncheck-play");
       void document.body.offsetWidth; // restart the CSS animations
-      document.body.classList.add("framesleuth-play");
+      document.body.classList.add("motioncheck-play");
     });
   }
 } else if (params.has("js")) {
   const { play } = await import(local(params.get("js")));
   onTrigger(() => play(document));
 } else {
-  document.querySelector(".sub").textContent = "Pass ?css= or ?js= with a FrameSleuth export.";
+  document.querySelector(".sub").textContent = "Pass ?css= or ?js= with a MotionCheck export.";
 }
